@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>إلى سلمى ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2b0613 0%, #120208 60%, #070003 100%);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px 50px;
+    position: relative;
+  }
+
+  /* خلفية القلوب المتطايرة */
+  .hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: rgba(255, 42, 109, 0.45);
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 10px rgba(255, 42, 109, 0.6);
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(0.8) rotate(0deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.8;
+    }
+    80% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-110vh) scale(1.3) rotate(25deg);
+      opacity: 0;
+    }
+  }
+
+  /* الكارت الرئيسي */
+  .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(35, 8, 18, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 77, 121, 0.35);
+    border-radius: 28px;
+    padding: 28px 20px;
+    box-shadow: 0 15px 45px rgba(255, 20, 80, 0.25), inset 0 0 25px rgba(255, 42, 109, 0.12);
+    text-align: center;
+  }
+
+  .crown {
+    font-size: 32px;
+    margin-bottom: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .title {
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff7597, #ffffff, #ff2a6d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 15px rgba(255, 42, 109, 0.3);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #ffb3c6;
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  /* إطار الصورة */
+  .photo-frame {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, #ff2a6d, #ff8fa3, #c9184a);
+    box-shadow: 0 0 30px rgba(255, 42, 109, 0.55);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .photo-frame.locked {
+    cursor: default;
+  }
+
+  .photo-frame:not(.locked):active {
+    transform: scale(0.97);
+  }
+
+  .photo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #1a050d;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .upload-placeholder {
+    color: #ff8fa3;
+    padding: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .upload-placeholder span {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .change-badge {
+    position: absolute;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #ff4d79;
+  }
+
+  /* صندوق الشعر */
+  .poem-box {
+    background: rgba(255, 255, 255, 0.04);
+    border-right: 3px solid #ff2a6d;
+    border-left: 3px solid #ff2a6d;
+    border-radius: 18px;
+    padding: 20px 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .poem-text {
+    font-family: 'Amiri', serif;
+    font-size: 21px;
+    line-height: 1.95;
+    color: #fff0f3;
+    white-space: pre-line;
+    outline: none;
+  }
+
+  .love-note {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ffccd5;
+    background: linear-gradient(180deg, rgba(255,42,109,0.12), rgba(255,42,109,0.03));
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 117, 151, 0.2);
+    margin-bottom: 22px;
+    outline: none;
+  }
+
+  .editable-hint {
+    font-size: 11px;
+    color: #ff8fa3;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* أزرار التحكم والقفل */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-lock {
+    background: linear-gradient(45deg, #d90429, #ff2a6d);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(217, 4, 41, 0.45);
+  }
+
+  .btn-lock:active {
+    transform: scale(0.97);
+  }
+
+  .btn-export {
+    background: linear-gradient(45deg, #2b9348, #55a630);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(43, 147, 72, 0.4);
+    display: none;
+  }
+
+  .footer-sign {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #ff7597;
+    opacity: 0.85;
+  }
+
+  /* زرار تفاعلي للقلوب عند اللمس */
+  .tap-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    animation: popHeart 0.9s ease-out forwards;
+    z-index: 99;
+  }
+
+  @keyframes popHeart {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%, -120px) scale(1.6); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container">
+  <div class="crown">👑❤️</div>
+  <h1 class="title" id="mainTitle" contenteditable="true">سلمى</h1>
+  <p class="subtitle" id="subTitle" contenteditable="true">أجمل حكاية كتبها القدر في عمري ♥</p>
+
+  <!-- مكان الصورة -->
+  <div class="photo-frame" id="photoFrame" onclick="triggerUpload()">
+    <div class="photo-inner">
+      <img id="userPhoto" alt="صورة">
+      <div class="upload-placeholder" id="placeholder">
+        <span>📸</span>
+        اضغط هنا لوضع صورتك
+      </div>
+      <div class="change-badge" id="changeBadge" style="display:none;">تغيير الصورة</div>
+    </div>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleImage(event)">
+
+  <span class="editable-hint" id="editHint">💡 تقدر تضغط على الصورة أو أي نص لتعديله قبل قفل الصفحة</span>
+
+  <!-- الشعر -->
+  <div class="poem-box">
+    <div class="poem-text" id="poemText" contenteditable="true">يا سلمى يا نبض القلب ويا روحه
+يا أجمل حلم في الدنيا بعيش جواه
+وجودك في حياتي دوا لكل جروحه
+وقلبي مفيش في دنيته حد غيرك يهواه
+
+لو سألوني عن الفرحة أقول اسمك
+ولو وصفوا القمر يطلع شبه رسمك
+يا أغلى من عيوني ومن سنيني الجاية
+بحبك حب فوق الوصف ملوش نهاية ♥</div>
+  </div>
+
+  <!-- رسالة رومانسية -->
+  <div class="love-note" id="loveNote" contenteditable="true">
+    وجودك جنبي بيخلي الدنيا كلها تضحكلي.. إنتي مش بس حبيبتي، إنتي أماني وراحتي وأجمل صدفة حصلتلي في حياتي كلها. ربنا يخليكي ليا وما يحرمنيش منك أبداً يا سلمى ❤️✨
+  </div>
+
+  <!-- أزرار التحكم -->
+  <div class="controls" id="controlsArea">
+    <button class="btn btn-lock" onclick="lockEverything()">
+      🔒 قفل التعديلات نهائياً
+    </button>
+  </div>
+
+  <button class="btn btn-export" id="exportBtn" onclick="downloadLockedFile()">
+    📥 تحميل الملف النهائي المقفول (لرفعه كرابط)
+  </button>
+
+  <div class="footer-sign">صُنع بكل حب من أجل سلمى ♥</div>
+</div>
+
+<script>
+  // توليد قلوب الخلفية
+  const heartsBg = document.getElementById('heartsBg');
+  const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '🌹'];
+  for (let i = 0; i < 24; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+    heart.style.animationDelay = (Math.random() * 6) + 's';
+    heartsBg.appendChild(heart);
+  }
+
+  // قلوب عند لمس الشاشة
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON' || e.target.isContentEditable) return;
+    const h = document.createElement('div');
+    h.className = 'tap-heart';
+    h.innerText = '❤️';
+    h.style.left = e.clientX + 'px';
+    h.style.top = e.clientY + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 900);
+  });
+
+  // حالة القفل
+  let isLocked = document.body.getAttribute('data-locked') === 'true';
+
+  function applyLockUI() {
+    isLocked = true;
+    document.body.setAttribute('data-locked', 'true');
+    document.getElementById('photoFrame').classList.add('locked');
+    document.getElementById('changeBadge').style.display = 'none';
+    document.getElementById('editHint').style.display = 'none';
+    document.getElementById('controlsArea').style.display = 'none';
+
+    const editables = document.querySelectorAll('[contenteditable]');
+    editables.forEach(el => {
+      el.removeAttribute('contenteditable');
+    });
+
+    const input = document.getElementById('fileInput');
+    if (input) input.remove();
+  }
+
+  // لو الصفحة مفتوحة وهي مقفولة مسبقاً
+  if (isLocked) {
+    applyLockUI();
+  }
+
+  function triggerUpload() {
+    if (isLocked) return;
+    document.getElementById('fileInput').click();
+  }
+
+  function handleImage(event) {
+    if (isLocked) return;
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById('userPhoto');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('placeholder').style.display = 'none';
+      document.getElementById('changeBadge').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function lockEverything() {
+    const img = document.getElementById('userPhoto');
+    if (!img.src || img.style.display === 'none') {
+      alert('حط صورتك الأول يا عامر قبل ما تقفل التعديلات! 📸');
+      return;
+    }
+
+    const confirmLock = confirm('متأكد إنك عايز تقفل التعديلات نهائياً؟ بعد الخطوة دي محدش هيقدر يغير الصورة أو الكلام تاني!');
+    if (!confirmLock) return;
+
+    applyLockUI();
+    document.getElementById('exportBtn').style.display = 'flex';
+    alert('تم قفل التعديلات بنجاح! 🔒\nلو هترفع الموقع كرابط لـ سلمى، دوس على الزرار الأخضر عشان ينزلك الملف النهائي بصورتك ومقفول جاهز.');
+  }
+
+  function downloadLockedFile() {
+    const exportBtn = document.getElementById('exportBtn');
+    exportBtn.style.display = 'none';
+
+    const finalHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'index.html';
+    link.click();
+
+    exportBtn.style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
